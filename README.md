@@ -50,8 +50,16 @@ Snaply.reset()
 Snaply.on(SnaplyCallbacks(
     onAllowed: { capture in print("uploaded:", capture.captureId) },
     onDenied: { print("user declined") },
-    onExpired: { print("request expired (60s)") }
+    onExpired: { print("request expired (60s)") },
+    // Live view started or ended.
+    onLiveView: { active in print(active ? "live view started" : "live view ended") }
 ))
+
+// Is support watching or driving the app right now? For anything your app would rather not show or do meanwhile
+// (read it from any thread):
+if Snaply.isLiveViewActive || Snaply.isRemoteControlActive {
+    // hold it back
+}
 
 // Tear everything down (also ends an in-flight live session):
 Snaply.stop()
