@@ -143,7 +143,7 @@ A runnable example is in [SnaplyAgent-Example-iOS](https://github.com/Mobile-LLC
 1. The agent starts live view → the user sees the *"Share your screen live?"* sheet, whose body
    discloses up front that support may save a snapshot or record the session. **Nothing streams
    before the user taps "Start sharing."**
-2. While live, the SDK streams the app's own window at ~1 frame/second and shows an unmissable
+2. While live, the SDK streams the app's own window at up to 3 frames/second and shows an unmissable
    red indicator: a pulsing red frame around the screen plus a pill —
    *"● Sharing your screen · live"* with a one-tap **Stop**. The indicator never appears in the
    streamed frames.
