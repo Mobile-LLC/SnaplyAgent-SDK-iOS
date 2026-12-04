@@ -153,6 +153,45 @@ A runnable example is in [SnaplyAgent-Example-iOS](https://github.com/Mobile-LLC
 4. Stop (user), End (agent), or expiry tears the stream down. Every consent event — including
    each saved frame and recording — lands in the workspace's immutable consent log.
 
+## Messages (from 2.58.0)
+
+People write to your support team from inside your app and read the answers there. Messages are part of
+the workspace's plan and are switched on per product in the dashboard.
+
+```swift
+// From your own "Contact us" button:
+Snaply.openMessages()
+
+// For a badge on that button — called on the main thread once when the count is known, then at each change:
+Snaply.onMessagesUnread = { count in badge.isHidden = count == 0 }
+Snaply.messagesUnread   // the same number, from any thread; 0 until the server has answered
+
+// Your colour for the screen — the person's own messages, Send and the unread dot. Your app's tint
+// colour without it. The text on it is white, or dark where white could not be read.
+Snaply.messages.tintColor = UIColor(red: 0.12, green: 0.44, blue: 0.92, alpha: 1)
+```
+
+`openMessages()` opens the SDK's own screen over your app: the person's conversations, one conversation,
+and a new message — text only in this version. It follows your app's light or dark appearance and the
+SDK's language. It waits for `configure`, and for an `identify` or `reset` called just before it, so it is
+safe on the very next line. It never throws: a failure arrives in `onError` — `messages_off` (403) when the
+product takes no messages, `no_window` when the app has no visible window, `not_configured` when
+`configure` was never called. A reply arrives while the app is open, in the open conversation and in the
+count.
+
+The screen is never part of a screenshot or a live view: a screenshot shows your app as it is under the
+screen, and a whole-screen live view blanks the screen's area. While it is open, nothing support sends
+through remote control is applied — not in the screen and not in the app under it.
+
+Whose conversations a phone shows: without `identify`, the ones written on this phone. After `identify`,
+the ones that user wrote on this phone — the product key ships inside the app, so an id alone does not
+open what the same user wrote elsewhere. With a verified identity (`identitySignature`) the user's
+conversations from every device. The screen closes when a different user is identified, on `reset()` and
+on `stop()`.
+
+An app that never opens Messages, never reads `messagesUnread` and never sets `onMessagesUnread` asks the
+server nothing.
+
 ## Errors
 
 Failures surface as `SnaplyError` with the backend's error code — e.g. `403 origin_mismatch`
