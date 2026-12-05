@@ -10,23 +10,23 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		qaChAAQfdJIjrx/B3DzhBEBT++s=
+		8jOUazu/xpnrKfDHMfRfiIO4yM8=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		p6pQgNnAPH0sGylhSJtia4Jg868=
+		IehbUY/t7C3+SsEJUoXl1rAhf4k=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		SmJT8bThjuzz//1B0bM2pmMbBWo=
+		ivkAy5ZjnfgoDT7nTILSxLQPNmI=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		CIXVse23BS7iD/CDR06KmyeOAV4=
+		3+9SmB6seXD6XgEc4fpMThKuR3A=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		YZu60chQhEyx1fkfddouVfg1cSQ=
+		78BXinutwoq5iRoRSR2Av4YU7AM=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -40,7 +40,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			2zcHbxH4+Rdn2AR0FQX3hMWqSeI=
+			p00hl59NiNtnlAd3+rCBx4QRR+s=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -49,7 +49,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			cjViaWyGy1qQAaf6AAtG490Mh7Q=
+			hQsNjWpJaMi5PBh1QWq21otpncY=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -58,7 +58,7 @@
 		<dict>
 			<key>hash</key>
 			<data>
-			yTdt9T8lLTXrd+sCvPz7Ud8l09o=
+			fGr0H3goOLNoLBUfvG+k0Pj6Ug0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -77,28 +77,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			E7cr1NUCALHj9bxk7GrlqdmVzcHqIBXhSNIUNSIOAnw=
+			2Ri8phnGVe56DHlmXDEEdwKWIQeB6pN0zDdttpcky/c=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jrK4pZsrF1220bKcKo+XHSgZlLr9aXhm2/sbITsjvOs=
+			IAm9echo2g+FvfnvceuKcU5VOcEzaoe+AzAdP64SiLY=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			q2UWYNZQ+/QFwqk0nIr7jkpfiuB0CR7ESNw+FyBdB44=
+			60KPJVC30SiqG37a4c+r8/gF/NfZ/IUJU0K4mFdM1Jo=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			p2Tm5wbzMwX58b4qvo+5MVEvNddV3bXQ0IZ8FVm10mM=
+			UelEaswLMd7h5qdKDc9/FEbnEkiDiJUndGmc9CVoVok=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -119,7 +119,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			HoER21GAMCbu9eHHOnwfKUtkO554CWG+s+0li4bG6tI=
+			7Zjq/E7EViKDzA7TVvhJWgzqiWoGozzhvV4wh0zamFI=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -128,7 +128,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			yb0JC6iClWHXjX2lniKqtlvJYxqEemWIq1rPpbzTGBA=
+			g7GqhnIcIdPEKyKD/IkuNquEPuZ3I8mg8QQ3Naf4sG0=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -137,7 +137,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			YveeOb+JIZjIkMm6Hrc+B41deMuXl9JvqyXhEORSB44=
+			540UoToeuZJoOGXylD1Kf+pIHYlSTC201mc1dDNWUYU=
 			</data>
 			<key>optional</key>
 			<true/>
