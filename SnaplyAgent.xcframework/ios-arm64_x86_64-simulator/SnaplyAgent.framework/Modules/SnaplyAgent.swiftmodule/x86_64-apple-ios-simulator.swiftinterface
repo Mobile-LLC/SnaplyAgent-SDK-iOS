@@ -18,6 +18,35 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 import os
+public enum Snaply {
+  public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en") async throws
+  public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en", completion: (((any Swift.Error)?) -> Swift.Void)? = nil)
+  public static func on(_ callbacks: SnaplyAgent.SnaplyCallbacks)
+  public static var isLiveViewActive: Swift.Bool {
+    get
+  }
+  public static var isRemoteControlActive: Swift.Bool {
+    get
+  }
+  public static func setRedactionStyle(_ style: SnaplyAgent.SnaplyRedaction)
+  @_Concurrency.MainActor public static func registerHostedView(_ view: UIKit.UIView, host: (any SnaplyAgent.SnaplyHostedView)?)
+  public static func identify(id: Swift.String, name: Swift.String? = nil, phone: Swift.String? = nil, identitySignature: Swift.String? = nil)
+  public static func setLanguage(_ language: Swift.String)
+  public static func reset()
+  public static func openMessages()
+  @preconcurrency @_Concurrency.MainActor public static func messagesViewController(onClose: (() -> Swift.Void)? = nil) -> UIKit.UIViewController
+  public static var messagesUnread: Swift.Int {
+    get
+  }
+  public static var onMessagesUnread: ((Swift.Int) -> Swift.Void)? {
+    get
+    set
+  }
+  public static let messages: SnaplyAgent.SnaplyMessages
+  public static func supportCode() -> Swift.String?
+  public static func showSupportCode()
+  public static func stop()
+}
 public enum CaptureMode : Swift.String, Swift.Codable {
   case askEveryTime
   case perSession
@@ -124,43 +153,6 @@ public struct SnaplyRedactionRule {
   public let value: Swift.String
   public let label: Swift.String?
 }
-public enum SnaplyEnvironment {
-  case live
-  case custom(Foundation.URL, serverKeys: [Swift.String])
-  public static let developmentMaster: Swift.String
-  public var url: Foundation.URL {
-    get
-  }
-}
-public enum Snaply {
-  public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en") async throws
-  public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en", completion: (((any Swift.Error)?) -> Swift.Void)? = nil)
-  public static func on(_ callbacks: SnaplyAgent.SnaplyCallbacks)
-  public static var isLiveViewActive: Swift.Bool {
-    get
-  }
-  public static var isRemoteControlActive: Swift.Bool {
-    get
-  }
-  public static func setRedactionStyle(_ style: SnaplyAgent.SnaplyRedaction)
-  @_Concurrency.MainActor public static func registerHostedView(_ view: UIKit.UIView, host: (any SnaplyAgent.SnaplyHostedView)?)
-  public static func identify(id: Swift.String, name: Swift.String? = nil, phone: Swift.String? = nil, identitySignature: Swift.String? = nil)
-  public static func setLanguage(_ language: Swift.String)
-  public static func reset()
-  public static func openMessages()
-  @preconcurrency @_Concurrency.MainActor public static func messagesViewController(onClose: (() -> Swift.Void)? = nil) -> UIKit.UIViewController
-  public static var messagesUnread: Swift.Int {
-    get
-  }
-  public static var onMessagesUnread: ((Swift.Int) -> Swift.Void)? {
-    get
-    set
-  }
-  public static let messages: SnaplyAgent.SnaplyMessages
-  public static func supportCode() -> Swift.String?
-  public static func showSupportCode()
-  public static func stop()
-}
 @_hasMissingDesignatedInitializers final public class SnaplyMessages {
   final public var tintColor: UIKit.UIColor? {
     get
@@ -184,6 +176,14 @@ extension UIKit.UIView {
 extension SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public func snaplyRedact(color: UIKit.UIColor? = nil, label: Swift.String? = nil, labelColor: UIKit.UIColor? = nil) -> some SwiftUICore.View
   
+}
+public enum SnaplyEnvironment {
+  case live
+  case custom(Foundation.URL, serverKeys: [Swift.String])
+  public static let developmentMaster: Swift.String
+  public var url: Foundation.URL {
+    get
+  }
 }
 extension SnaplyAgent.CaptureMode : Swift.Equatable {}
 extension SnaplyAgent.CaptureMode : Swift.Hashable {}
