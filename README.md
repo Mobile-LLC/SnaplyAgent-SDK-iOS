@@ -180,8 +180,8 @@ product takes no messages, `no_window` when the app has no visible window, `not_
 count.
 
 Screenshots and live views show the screen as the person sees it, so support sees the conversation too.
-While it is open, nothing support sends through remote control is applied — not in the screen and not in the
-app under it.
+Under remote control support taps and types in it as anywhere else in your app, the person watching (2.60.0);
+nothing reaches the app under it.
 
 Whose conversations a phone shows: without `identify`, the ones written on this phone. After `identify`,
 the ones that user wrote on this phone — the product key ships inside the app, so an id alone does not
@@ -214,7 +214,7 @@ list. It hides a tab bar under it and gives your navigation bar back as it was w
 nothing until it is on screen; a failure shows on the screen with Try again and reaches `onError`. When a
 different user is identified, or on `reset()`, it empties and reads again where it stands; after `stop()` it
 shows its failure until `configure` is called again. Screenshots, live views and remote control treat it as
-they treat `openMessages()`.
+they treat `openMessages()`: support sees it as the person does and, under remote control, taps and types in it.
 
 ## Errors
 
