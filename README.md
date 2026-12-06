@@ -179,9 +179,9 @@ product takes no messages, `no_window` when the app has no visible window, `not_
 `configure` was never called. A reply arrives while the app is open, in the open conversation and in the
 count.
 
-The screen is never part of a screenshot or a live view: a screenshot shows your app as it is under the
-screen, and a whole-screen live view blanks the screen's area. While it is open, nothing support sends
-through remote control is applied — not in the screen and not in the app under it.
+Screenshots and live views show the screen as the person sees it, so support sees the conversation too.
+While it is open, nothing support sends through remote control is applied — not in the screen and not in the
+app under it.
 
 Whose conversations a phone shows: without `identify`, the ones written on this phone. After `identify`,
 the ones that user wrote on this phone — the product key ships inside the app, so an id alone does not
@@ -191,6 +191,30 @@ on `stop()`.
 
 An app that never opens Messages, never reads `messagesUnread` and never sets `onMessagesUnread` asks the
 server nothing.
+
+### Opening it yourself (2.59.0)
+
+`openMessages()` decides where the screen goes. To put it in your own navigation instead, take it as a view
+controller and push it or present it:
+
+```swift
+// Pushed: it brings its own top bar and hides yours while it shows; its Back returns to your screen.
+navigationController?.pushViewController(Snaply.messagesViewController(), animated: true)
+
+// Presented: its Back on the list closes it.
+present(Snaply.messagesViewController(), animated: true)
+
+// Your own way out: its Back calls onClose instead of popping or dismissing the screen.
+let messages = Snaply.messagesViewController(onClose: { [weak self] in self?.dismiss(animated: true) })
+```
+
+It is the same screen with the same top bar: the list, a conversation and a new message. A conversation goes
+back to the list by its ‹; your navigation's swipe back, and a sheet's swipe down, close Messages only from the
+list. It hides a tab bar under it and gives your navigation bar back as it was when it leaves. It asks the server
+nothing until it is on screen; a failure shows on the screen with Try again and reaches `onError`. When a
+different user is identified, or on `reset()`, it empties and reads again where it stands; after `stop()` it
+shows its failure until `configure` is called again. Screenshots, live views and remote control treat it as
+they treat `openMessages()`.
 
 ## Errors
 
