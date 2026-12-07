@@ -171,13 +171,20 @@ Snaply.messagesUnread   // the same number, from any thread; 0 until the server 
 Snaply.messages.tintColor = UIColor(red: 0.12, green: 0.44, blue: 0.92, alpha: 1)
 ```
 
-`openMessages()` opens the SDK's own screen over your app: the person's conversations, one conversation,
-and a new message — text only in this version. It follows your app's light or dark appearance and the
-SDK's language. It waits for `configure`, and for an `identify` or `reset` called just before it, so it is
-safe on the very next line. It never throws: a failure arrives in `onError` — `messages_off` (403) when the
-product takes no messages, `no_window` when the app has no visible window, `not_configured` when
-`configure` was never called. A reply arrives while the app is open, in the open conversation and in the
-count.
+`openMessages()` opens Messages over your app, full screen, in a navigation controller of its own: the
+person's conversations, one conversation, and a new message — text only in this version. Its Back button
+closes it. It follows your app's light or dark appearance, the phone's text size and the SDK's language. It
+waits for `configure`, and for an `identify` or `reset` called just before it, so it is safe on the very next
+line. It never throws: a failure arrives in `onError` —
+`messages_off` (403) when the product takes no messages, `no_window` when the app has no visible window,
+`not_configured` when `configure` was never called. A reply arrives while the app is open, in the open
+conversation and in the count.
+
+It is a full-screen screen like any your app presents: the screen under it goes away and appears again when
+Messages closes, so its `viewWillAppear` / `onAppear` run once more. Call `configure` once, at app start, and
+not from there: calling it again ends the session and starts a new one, and a live view or remote control
+that was running ends with it. Called while one of the SDK's own sheets is up — a request the person has not
+answered, the support code — `openMessages()` opens when that sheet is gone.
 
 Screenshots and live views show the screen as the person sees it, so support sees the conversation too.
 Under remote control support taps and types in it as anywhere else in your app, the person watching (2.60.0);
@@ -192,29 +199,50 @@ on `stop()`.
 An app that never opens Messages, never reads `messagesUnread` and never sets `onMessagesUnread` asks the
 server nothing.
 
-### Opening it yourself (2.59.0)
+### Opening it yourself (2.59.0; a plain screen since 2.61.0)
 
 `openMessages()` decides where the screen goes. To put it in your own navigation instead, take it as a view
-controller and push it or present it:
+controller and push it, or present it inside a navigation controller:
 
 ```swift
-// Pushed: it brings its own top bar and hides yours while it shows; its Back returns to your screen.
+// Pushed: it stands under your navigation bar; your back button and your swipe back leave it.
 navigationController?.pushViewController(Snaply.messagesViewController(), animated: true)
 
-// Presented: its Back on the list closes it.
-present(Snaply.messagesViewController(), animated: true)
+// Presented: inside a navigation controller. Its own Back button, on the list, dismisses it.
+present(UINavigationController(rootViewController: Snaply.messagesViewController()), animated: true)
 
-// Your own way out: its Back calls onClose instead of popping or dismissing the screen.
+// Your own way out: that Back button calls onClose instead.
 let messages = Snaply.messagesViewController(onClose: { [weak self] in self?.dismiss(animated: true) })
 ```
 
-It is the same screen with the same top bar: the list, a conversation and a new message. A conversation goes
-back to the list by its ‹; your navigation's swipe back, and a sheet's swipe down, close Messages only from the
-list. It hides a tab bar under it and gives your navigation bar back as it was when it leaves. It asks the server
-nothing until it is on screen; a failure shows on the screen with Try again and reaches `onError`. When a
-different user is identified, or on `reset()`, it empties and reads again where it stands; after `stop()` it
-shows its failure until `configure` is called again. Screenshots, live views and remote control treat it as
-they treat `openMessages()`: support sees it as the person does and, under remote control, taps and types in it.
+It is a plain screen, as one of your own: the bar it stands under, the back button, the swipe back and the tab
+bar are your navigation's, and it changes nothing of them. The list is titled Support and a conversation is
+pushed on the same navigation controller, so back goes conversation, list, your screen. Its own Back button
+shows only when the screen is first in its navigation controller — with `onClose` it calls that; without, it
+shows when you presented that navigation controller, and dismisses it. Pushed, the way back is yours and
+`onClose` is not called. A sheet you present it in is swiped down as any sheet is.
+
+Two things follow from that. Its title, the New message button and its own Back are items of the navigation bar
+it stands under: in an app that hides its navigation bar they do not show, and the SDK does not show the bar for
+you — show it for this screen, present the screen in a navigation controller of its own as above, or call
+`openMessages()`. And your tab bar stays, with the message field above it, unless you hide it as you do for your
+own screens:
+
+```swift
+let messages = Snaply.messagesViewController()
+messages.hidesBottomBarWhenPushed = true   // the conversations it opens carry the same
+navigationController?.pushViewController(messages, animated: true)
+```
+
+Until 2.60.0 the screen drew a top bar of its own and hid yours. An app that presented it bare,
+`present(Snaply.messagesViewController(), animated: true)`, now wraps it in a `UINavigationController` as above:
+on its own the screen has no bar and no way back.
+
+It asks the server nothing until it is on screen; a failure shows on the screen with Try again and reaches
+`onError`. When a different user is identified, or on `reset()`, it empties and reads again where it stands;
+after `stop()` it shows its failure until `configure` is called again. Screenshots, live views and remote
+control treat it as they treat `openMessages()`: support sees it as the person does and, under remote control,
+taps and types in it.
 
 ## Errors
 
