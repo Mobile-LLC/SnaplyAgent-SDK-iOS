@@ -171,6 +171,11 @@ Snaply.messagesUnread   // the same number, from any thread; 0 until the server 
 Snaply.messages.tintColor = UIColor(red: 0.12, green: 0.44, blue: 0.92, alpha: 1)
 ```
 
+Room at the bottom (2.63.0): when something of your app stands over the screen you open yourself — a floating tab
+bar — `Snaply.messages.bottomInset = 80` keeps that many points free under it. The message field and the end of the
+lists stand that much higher; above a keyboard the field stands on the keyboard as always. 0 is the default. It is
+for `messagesViewController`; `openMessages()` covers your app and keeps none.
+
 `openMessages()` opens Messages over your app, full screen, in a navigation controller of its own: the
 person's conversations, one conversation, and a new message — text only in this version. Its Back button
 closes it. It follows your app's light or dark appearance, the phone's text size and the SDK's language. It
