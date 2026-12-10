@@ -14,23 +14,23 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		A4o/M5pLEN5uQRUm+HbAs/3uFbc=
+		PuSvDt3wBq/p05nuVlaPrtjWsRw=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		+0f81VgCfUzCY5qjdNrMYitPM2A=
+		vOkXD1JGqelirQZ90Ow2QVFgHiQ=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		zDP72PXnotN3TEyE0cOzOX3SBqg=
+		KlsT9jZho3f/BeNQlGCMYB63Wbk=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		ZHoXiVBT0wnbwBk7Bg343P8oiQo=
+		N4LSboct7lSwBAbLwMO0qB4/HOs=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		ZtM9dApVHn+jpWtvXf+1S0vdJXU=
+		MyO6PHeRA1Hr55JJr9HyAYIzYPQ=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -49,6 +49,15 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>en.lproj/Localizable.stringsdict</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			49hTob3cA/TRyLvn3N0VtApraB0=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>hy.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
@@ -58,11 +67,29 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>hy.lproj/Localizable.stringsdict</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			F/zfRj+QApJXgqCZH446nNr8Kd0=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>ru.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash</key>
 			<data>
 			uqkzdWC+kPNSYQTeVGXVjfArZpk=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>ru.lproj/Localizable.stringsdict</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			60yQxwqvHPAKezVKVn9ZSIvmNVg=
 			</data>
 			<key>optional</key>
 			<true/>
@@ -88,28 +115,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			KISM8kfhgG/XrPMx6XO/JTNZqJz8ruEhlTDUmT8evFw=
+			tcz+ZikzCE69vKF5d405+CHZIFawZkawSxDk2P2yGh0=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			a15iTpfLVDNz0VQU8/005lbxXJrfZMwQnvnEiA1oDGQ=
+			VmKybxeV1CtWkURdfOqw8IIAfzRgxD4qV/u1VNDPexA=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			lFrRsB50iWjFkgydh+csUGJ+Deqh0EzC/umUQCSGFZs=
+			EFtAbVH6j9eWwSMRfcgyigMa5NE+lUpq+5ZAU0Oibqw=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			UzWfOfqXI242YXtb/+9fvDtClXR8Y3dp4jXfCKJIGJo=
+			VglTaZEm+9FQKEFx1Ovr/wpcyswPaZ6+j7GfjIJTSr8=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -135,6 +162,15 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>en.lproj/Localizable.stringsdict</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			nsdHorP5Oh0zsQ3ZTmaDTdv37vqkE/WdoTMrlcjnYSw=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>hy.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
@@ -144,11 +180,29 @@
 			<key>optional</key>
 			<true/>
 		</dict>
+		<key>hy.lproj/Localizable.stringsdict</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5FgYiQNkuP6VxEUwxwtli9glkkNhvGibywistGUMVmQ=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>ru.lproj/Localizable.strings</key>
 		<dict>
 			<key>hash2</key>
 			<data>
 			Q+czXw1iv75i2XJRh9aODPRJnhD+BGvVC+1RC52UoDE=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>ru.lproj/Localizable.stringsdict</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vfQgt52X2sQDXKoR80UpJM727BHJ6X/TzjYP0Yu5JXE=
 			</data>
 			<key>optional</key>
 			<true/>
