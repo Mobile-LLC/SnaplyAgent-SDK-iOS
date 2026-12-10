@@ -249,6 +249,40 @@ after `stop()` it shows its failure until `configure` is called again. Screensho
 control treat it as they treat `openMessages()`: support sees it as the person does and, under remote control,
 taps and types in it.
 
+### Push notifications and e-mail copies of replies (2.65.0)
+
+When your team replies, the person can be told outside the app. Both are switched on per product on its page in the
+dashboard (Messages): push needs your app's APNs key (.p8, its Key ID and your Team ID); e-mail copies need nothing
+more than the person's address.
+
+```swift
+// AppDelegate
+func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+    Snaply.setPushToken(deviceToken)
+}
+
+// UNUserNotificationCenterDelegate
+func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
+                            withCompletionHandler completionHandler: @escaping () -> Void) {
+    if !Snaply.handleNotification(response) {
+        // your app's own notification
+    }
+    completionHandler()
+}
+
+// where the copies go
+Snaply.identify(id: "u_123", name: "Maya Kowalski", email: "maya@example.com")
+```
+
+Your app asks for notification permission and registers for remote notifications as it does for its own. The
+notification reads "{your company} support replied" over the reply's text; a tap opens Messages on that conversation.
+The SDK tells Apple's sandbox from production by the app's provisioning profile (a development build's
+`aps-environment`). The token stays with the phone when the person signs out; an empty `setPushToken("")` stops the
+pushes. `reset()` forgets the e-mail address.
+
+The e-mail's "Open in the app" button opens the app link set for the product with `snaply_conversation=<id>` added;
+`Snaply.openMessages(conversationId:)` opens Messages on it.
+
 ## Errors
 
 Failures surface as `SnaplyError` with the backend's error code — e.g. `403 origin_mismatch`
