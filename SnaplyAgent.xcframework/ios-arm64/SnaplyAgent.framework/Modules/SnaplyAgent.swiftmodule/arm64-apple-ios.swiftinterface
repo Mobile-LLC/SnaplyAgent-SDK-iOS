@@ -24,6 +24,62 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 import os
+@_hasMissingDesignatedInitializers final public class SnaplyMessages {
+  final public var tintColor: UIKit.UIColor? {
+    get
+    set
+  }
+  final public var bottomInset: CoreFoundation.CGFloat {
+    get
+    set
+  }
+  @objc deinit
+}
+public enum SnaplyEnvironment {
+  case live
+  case custom(Foundation.URL, serverKeys: [Swift.String])
+  public static let developmentMaster: Swift.String
+  public var url: Foundation.URL {
+    get
+  }
+}
+public enum Snaply {
+  public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en") async throws
+  public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en", completion: (((any Swift.Error)?) -> Swift.Void)? = nil)
+  public static func on(_ callbacks: SnaplyAgent.SnaplyCallbacks)
+  public static var isLiveViewActive: Swift.Bool {
+    get
+  }
+  public static var isRemoteControlActive: Swift.Bool {
+    get
+  }
+  public static func setRedactionStyle(_ style: SnaplyAgent.SnaplyRedaction)
+  @_Concurrency.MainActor public static func registerHostedView(_ view: UIKit.UIView, host: (any SnaplyAgent.SnaplyHostedView)?)
+  public static func identify(id: Swift.String, name: Swift.String? = nil, phone: Swift.String? = nil, identitySignature: Swift.String? = nil, email: Swift.String? = nil)
+  public static func setPushToken(_ deviceToken: Foundation.Data)
+  public static func setPushToken(_ deviceToken: Swift.String)
+  @discardableResult
+  public static func handleNotification(_ response: UserNotifications.UNNotificationResponse) -> Swift.Bool
+  @discardableResult
+  public static func handleNotification(userInfo: [Swift.AnyHashable : Any]) -> Swift.Bool
+  public static func isSupportReply(_ userInfo: [Swift.AnyHashable : Any]) -> Swift.Bool
+  public static func setLanguage(_ language: Swift.String)
+  public static func reset()
+  public static func openMessages()
+  public static func openMessages(conversationId: Swift.String)
+  @preconcurrency @_Concurrency.MainActor public static func messagesViewController(onClose: (() -> Swift.Void)? = nil) -> UIKit.UIViewController
+  public static var messagesUnread: Swift.Int {
+    get
+  }
+  public static var onMessagesUnread: ((Swift.Int) -> Swift.Void)? {
+    get
+    set
+  }
+  public static let messages: SnaplyAgent.SnaplyMessages
+  public static func supportCode() -> Swift.String?
+  public static func showSupportCode()
+  public static func stop()
+}
 public enum CaptureMode : Swift.String, Swift.Codable {
   case askEveryTime
   case perSession
@@ -64,17 +120,6 @@ public struct SnaplyCallbacks {
   public var onLiveEnded: ((SnaplyAgent.LiveSession) -> Swift.Void)?
   public var onLiveView: ((Swift.Bool) -> Swift.Void)?
   public init(onRequestShown: (() -> Swift.Void)? = nil, onAllowed: ((SnaplyAgent.CaptureResult) -> Swift.Void)? = nil, onDenied: (() -> Swift.Void)? = nil, onExpired: (() -> Swift.Void)? = nil, onError: ((any Swift.Error) -> Swift.Void)? = nil, onRemoteControl: ((Swift.Bool) -> Swift.Void)? = nil, onLiveEnded: ((SnaplyAgent.LiveSession) -> Swift.Void)? = nil, onLiveView: ((Swift.Bool) -> Swift.Void)? = nil)
-}
-@_hasMissingDesignatedInitializers final public class SnaplyMessages {
-  final public var tintColor: UIKit.UIColor? {
-    get
-    set
-  }
-  final public var bottomInset: CoreFoundation.CGFloat {
-    get
-    set
-  }
-  @objc deinit
 }
 public protocol SnaplyHostedView : AnyObject {
   var providesSnapshot: Swift.Bool { get }
@@ -157,51 +202,6 @@ extension UIKit.UIView {
 extension SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public func snaplyRedact(color: UIKit.UIColor? = nil, label: Swift.String? = nil, labelColor: UIKit.UIColor? = nil) -> some SwiftUICore.View
   
-}
-public enum Snaply {
-  public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en") async throws
-  public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en", completion: (((any Swift.Error)?) -> Swift.Void)? = nil)
-  public static func on(_ callbacks: SnaplyAgent.SnaplyCallbacks)
-  public static var isLiveViewActive: Swift.Bool {
-    get
-  }
-  public static var isRemoteControlActive: Swift.Bool {
-    get
-  }
-  public static func setRedactionStyle(_ style: SnaplyAgent.SnaplyRedaction)
-  @_Concurrency.MainActor public static func registerHostedView(_ view: UIKit.UIView, host: (any SnaplyAgent.SnaplyHostedView)?)
-  public static func identify(id: Swift.String, name: Swift.String? = nil, phone: Swift.String? = nil, identitySignature: Swift.String? = nil, email: Swift.String? = nil)
-  public static func setPushToken(_ deviceToken: Foundation.Data)
-  public static func setPushToken(_ deviceToken: Swift.String)
-  @discardableResult
-  public static func handleNotification(_ response: UserNotifications.UNNotificationResponse) -> Swift.Bool
-  @discardableResult
-  public static func handleNotification(userInfo: [Swift.AnyHashable : Any]) -> Swift.Bool
-  public static func isSupportReply(_ userInfo: [Swift.AnyHashable : Any]) -> Swift.Bool
-  public static func setLanguage(_ language: Swift.String)
-  public static func reset()
-  public static func openMessages()
-  public static func openMessages(conversationId: Swift.String)
-  @preconcurrency @_Concurrency.MainActor public static func messagesViewController(onClose: (() -> Swift.Void)? = nil) -> UIKit.UIViewController
-  public static var messagesUnread: Swift.Int {
-    get
-  }
-  public static var onMessagesUnread: ((Swift.Int) -> Swift.Void)? {
-    get
-    set
-  }
-  public static let messages: SnaplyAgent.SnaplyMessages
-  public static func supportCode() -> Swift.String?
-  public static func showSupportCode()
-  public static func stop()
-}
-public enum SnaplyEnvironment {
-  case live
-  case custom(Foundation.URL, serverKeys: [Swift.String])
-  public static let developmentMaster: Swift.String
-  public var url: Foundation.URL {
-    get
-  }
 }
 extension SnaplyAgent.CaptureMode : Swift.Equatable {}
 extension SnaplyAgent.CaptureMode : Swift.Hashable {}
