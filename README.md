@@ -249,13 +249,46 @@ after `stop()` it shows its failure until `configure` is called again. Screensho
 control treat it as they treat `openMessages()`: support sees it as the person does and, under remote control,
 taps and types in it.
 
-### Push notifications and e-mail copies of replies (2.65.0)
+### Push notifications and e-mail copies of replies (2.65.0; no code of yours since 2.67.0)
 
 When your team replies, the person can be told outside the app. Both are switched on per product on its page in the
 dashboard (Messages): push needs your app's APNs key (.p8, its Key ID and your Team ID); e-mail copies need nothing
 more than the person's address.
 
+**Push needs no code of yours (2.67.0).** Your app does what it does for its own notifications: it has the Push
+Notifications capability, asks the person for permission and calls `registerForRemoteNotifications()`. And it calls
+`configure` while it launches:
+
 ```swift
+// application(_:didFinishLaunchingWithOptions:) or your App's init — the completion-handler form, called directly.
+// A Task's body runs after the launch method has returned, and Apple wants the notification delegate in place by then.
+Snaply.configure(key: "snap_live_…") { _ in }
+
+// where the e-mail copies go
+Snaply.identify(id: "u_123", name: "Maya Kowalski", email: "maya@example.com")
+```
+
+The SDK then takes two things itself, and each time runs what stood there before it — your own method, or another
+library's:
+
+- **The token.** It stands in front of your app delegate's
+  `application(_:didRegisterForRemoteNotificationsWithDeviceToken:)`, or adds the method when the app has none. An
+  app that registered before `configure` is handed its token again by Apple, with no prompt.
+- **The tap.** It stands in front of your notification delegate's
+  `userNotificationCenter(_:didReceive:withCompletionHandler:)`, whichever object that is and whenever you set it. A
+  tapped support reply opens Messages on its conversation and goes no further; every other notification reaches your
+  delegate as before. An app with no notification delegate gets one of the SDK's that does only this.
+
+While the app is open a support reply shows no banner: the conversation and the unread count update. The
+notification reads "{your company} support replied"; the reply's text is not in it. The SDK tells Apple's sandbox
+from production by the app's provisioning profile (a development build's `aps-environment`). The token stays with
+the phone when the person signs out. `reset()` forgets the e-mail address.
+
+To pass both yourself, say so before `configure`:
+
+```swift
+Snaply.handlesPushAutomatically = false
+
 // AppDelegate
 func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
     Snaply.setPushToken(deviceToken)
@@ -269,16 +302,19 @@ func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive respo
     }
     completionHandler()
 }
-
-// where the copies go
-Snaply.identify(id: "u_123", name: "Maya Kowalski", email: "maya@example.com")
 ```
 
-Your app asks for notification permission and registers for remote notifications as it does for its own. The
-notification reads "{your company} support replied" over the reply's text; a tap opens Messages on that conversation.
-The SDK tells Apple's sandbox from production by the app's provisioning profile (a development build's
-`aps-environment`). The token stays with the phone when the person signs out; an empty `setPushToken("")` stops the
-pushes. `reset()` forgets the e-mail address.
+An app that already makes these two calls (2.65.0, 2.66.0) can leave them in: the token is sent once and a tap opens
+one screen. An empty `setPushToken("")` stops the pushes until a token is handed over again. With the SDK taking the
+token itself, that is the next time Apple hands the app one — usually its next launch — so an app with its own
+switch for support pushes sets `handlesPushAutomatically = false` and passes the token only while they are on.
+
+One case differs from before. An app without scenes (UIKit's older life cycle) that has no notification delegate, or
+one without the `didReceive` method, was handed a tapped notification through its app delegate's older methods. The
+SDK still hands it a tapped push that way — `application(_:didReceiveRemoteNotification:fetchCompletionHandler:)`, or
+`application(_:didReceiveRemoteNotification:)` — and calls no other of those older methods: a tapped local
+notification no longer reaches `application(_:didReceive:)`, and the SDK does not call the ones for a notification's
+action buttons. Such an app gives itself a notification delegate, or sets `handlesPushAutomatically = false`.
 
 The e-mail's "Open in the app" button opens the app link set for the product with `snaply_conversation=<id>` added;
 `Snaply.openMessages(conversationId:)` opens Messages on it.
