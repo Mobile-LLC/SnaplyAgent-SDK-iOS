@@ -6,7 +6,7 @@
 	<dict>
 		<key>Assets.car</key>
 		<data>
-		+IxZ5hZHyVBKgtpwYlt19HqLU6A=
+		o648Wt2KhXsZyDsAEmTXeFa8jlE=
 		</data>
 		<key>Headers/SnaplyAgent-Swift.h</key>
 		<data>
@@ -14,23 +14,23 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		wWNlIAevLvjvsMVZVANzZe1zvuE=
+		0asyKzb0hme4okpmwc8kzZFyxys=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		1MtwPAFG6a1POY+TBMsIlS797ow=
+		e8sElI4RBrLbR0FkXmJqudjW0DQ=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		OV3SsX3gVLuoMIh6EkqAAGBWYEM=
+		YMpVOwRkknjTr/3rY45eGgxVCWs=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		pOPFxPeMVuiFjP/rBGAOZf921oM=
+		Xwd2y+OhX5YiCLSpALUd6UEDm6M=
 		</data>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		wjPEEy1sHiKqIFGurl7wZBTbz8o=
+		69X8mqv+Fyv0ZrCdjmvVVUr5VUQ=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -101,7 +101,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			CtUPgPfwMfZ2GswcoKq4MRNdCOq+RFJAUoIo/+JXSBw=
+			OhxS6xd4ir9rF1TPQuh+Wr8F6Pbi0tjc6H94nXC8tu8=
 			</data>
 		</dict>
 		<key>Headers/SnaplyAgent-Swift.h</key>
@@ -115,28 +115,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			E9hm4x0OyrmqRp3E2p4u32Ex5TSfGLHCDU0Ngf/TZ0U=
+			Ln2i0CBfIK3yOMd1H0aK15leEKHaKa2X3BuIbP3pADc=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			G/BHeBG1SLvEBzAYzq4CAEj2tn+s3fSEjK/+C4+I2Ok=
+			/ac9Bb92ogWQgtz/Z66hqNL+10+vat4NhT5QVpoHX4A=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			niUChYNwqFh2RofRFfUfFDr/CI5istnGTQCLMQrV7lA=
+			JBjAhlm10qpsAZsWTHzam/54T7eXvUsSdh+sE3VXZ9k=
 			</data>
 		</dict>
 		<key>Modules/SnaplyAgent.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LZY+CwPoWd6yIKE+Z4IkDPoO+CCdxHUBFgisQRR2wWQ=
+			DrlPUGWRdOCz+WD1qO2DJytfnq8X0zemhkKiVsszbpQ=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>

@@ -3,6 +3,7 @@
 // swift-module-flags: -target x86_64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name SnaplyAgent
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.3.3
 import AVFoundation
+import CoreGraphics
 import CoreImage
 import CryptoKit
 import DeveloperToolsSupport
@@ -24,6 +25,47 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 import os
+public enum CaptureMode : Swift.String, Swift.Codable {
+  case askEveryTime
+  case perSession
+  case liveView
+  case wholeScreen
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct SnaplyUser {
+  public let id: Swift.String
+  public let name: Swift.String?
+  public init(id: Swift.String, name: Swift.String? = nil)
+}
+public struct CaptureResult : Swift.Codable {
+  public let captureId: Swift.String
+  public let imageUrl: Swift.String
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct SnaplyError : Swift.Error {
+  public let status: Swift.Int
+  public let code: Swift.String
+  public let message: Swift.String
+}
+public struct LiveSession {
+  public let sessionId: Swift.String
+}
+public struct SnaplyCallbacks {
+  public var onRequestShown: (() -> Swift.Void)?
+  public var onAllowed: ((SnaplyAgent.CaptureResult) -> Swift.Void)?
+  public var onDenied: (() -> Swift.Void)?
+  public var onExpired: (() -> Swift.Void)?
+  public var onError: ((any Swift.Error) -> Swift.Void)?
+  public var onRemoteControl: ((Swift.Bool) -> Swift.Void)?
+  public var onLiveEnded: ((SnaplyAgent.LiveSession) -> Swift.Void)?
+  public var onLiveView: ((Swift.Bool) -> Swift.Void)?
+  public init(onRequestShown: (() -> Swift.Void)? = nil, onAllowed: ((SnaplyAgent.CaptureResult) -> Swift.Void)? = nil, onDenied: (() -> Swift.Void)? = nil, onExpired: (() -> Swift.Void)? = nil, onError: ((any Swift.Error) -> Swift.Void)? = nil, onRemoteControl: ((Swift.Bool) -> Swift.Void)? = nil, onLiveEnded: ((SnaplyAgent.LiveSession) -> Swift.Void)? = nil, onLiveView: ((Swift.Bool) -> Swift.Void)? = nil)
+}
 public enum Snaply {
   public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en") async throws
   public static func configure(key: Swift.String, environment: SnaplyAgent.SnaplyEnvironment = .live, user: SnaplyAgent.SnaplyUser? = nil, collectVendorId: Swift.Bool = true, language: Swift.String = "en", completion: (((any Swift.Error)?) -> Swift.Void)? = nil)
@@ -65,6 +107,14 @@ public enum Snaply {
   public static func showSupportCode()
   public static func stop()
 }
+public enum SnaplyEnvironment {
+  case live
+  case custom(Foundation.URL, serverKeys: [Swift.String])
+  public static let developmentMaster: Swift.String
+  public var url: Foundation.URL {
+    get
+  }
+}
 public struct SnaplyRedaction {
   public var color: UIKit.UIColor
   public var label: Swift.String
@@ -81,17 +131,6 @@ extension UIKit.UIView {
 extension SwiftUICore.View {
   @_Concurrency.MainActor @preconcurrency public func snaplyRedact(color: UIKit.UIColor? = nil, label: Swift.String? = nil, labelColor: UIKit.UIColor? = nil) -> some SwiftUICore.View
   
-}
-@_hasMissingDesignatedInitializers final public class SnaplyMessages {
-  final public var tintColor: UIKit.UIColor? {
-    get
-    set
-  }
-  final public var bottomInset: CoreFoundation.CGFloat {
-    get
-    set
-  }
-  @objc deinit
 }
 public protocol SnaplyHostedView : AnyObject {
   var providesSnapshot: Swift.Bool { get }
@@ -158,59 +197,21 @@ public struct SnaplyRedactionRule {
   public let value: Swift.String
   public let label: Swift.String?
 }
-public enum CaptureMode : Swift.String, Swift.Codable {
-  case askEveryTime
-  case perSession
-  case liveView
-  case wholeScreen
-  public init?(rawValue: Swift.String)
-  public typealias RawValue = Swift.String
-  public var rawValue: Swift.String {
+@_hasMissingDesignatedInitializers final public class SnaplyMessages {
+  final public var tintColor: UIKit.UIColor? {
     get
+    set
   }
-}
-public struct SnaplyUser {
-  public let id: Swift.String
-  public let name: Swift.String?
-  public init(id: Swift.String, name: Swift.String? = nil)
-}
-public struct CaptureResult : Swift.Codable {
-  public let captureId: Swift.String
-  public let imageUrl: Swift.String
-  public func encode(to encoder: any Swift.Encoder) throws
-  public init(from decoder: any Swift.Decoder) throws
-}
-public struct SnaplyError : Swift.Error {
-  public let status: Swift.Int
-  public let code: Swift.String
-  public let message: Swift.String
-}
-public struct LiveSession {
-  public let sessionId: Swift.String
-}
-public struct SnaplyCallbacks {
-  public var onRequestShown: (() -> Swift.Void)?
-  public var onAllowed: ((SnaplyAgent.CaptureResult) -> Swift.Void)?
-  public var onDenied: (() -> Swift.Void)?
-  public var onExpired: (() -> Swift.Void)?
-  public var onError: ((any Swift.Error) -> Swift.Void)?
-  public var onRemoteControl: ((Swift.Bool) -> Swift.Void)?
-  public var onLiveEnded: ((SnaplyAgent.LiveSession) -> Swift.Void)?
-  public var onLiveView: ((Swift.Bool) -> Swift.Void)?
-  public init(onRequestShown: (() -> Swift.Void)? = nil, onAllowed: ((SnaplyAgent.CaptureResult) -> Swift.Void)? = nil, onDenied: (() -> Swift.Void)? = nil, onExpired: (() -> Swift.Void)? = nil, onError: ((any Swift.Error) -> Swift.Void)? = nil, onRemoteControl: ((Swift.Bool) -> Swift.Void)? = nil, onLiveEnded: ((SnaplyAgent.LiveSession) -> Swift.Void)? = nil, onLiveView: ((Swift.Bool) -> Swift.Void)? = nil)
-}
-public enum SnaplyEnvironment {
-  case live
-  case custom(Foundation.URL, serverKeys: [Swift.String])
-  public static let developmentMaster: Swift.String
-  public var url: Foundation.URL {
+  final public var bottomInset: CoreFoundation.CGFloat {
     get
+    set
   }
+  @objc deinit
 }
+extension SnaplyAgent.CaptureMode : Swift.Equatable {}
+extension SnaplyAgent.CaptureMode : Swift.Hashable {}
+extension SnaplyAgent.CaptureMode : Swift.RawRepresentable {}
 extension SnaplyAgent.SnaplyHostedControlMode : Swift.Equatable {}
 extension SnaplyAgent.SnaplyHostedControlMode : Swift.Hashable {}
 extension SnaplyAgent.SnaplyHostedInput.Action : Swift.Equatable {}
 extension SnaplyAgent.SnaplyHostedInput.Action : Swift.Hashable {}
-extension SnaplyAgent.CaptureMode : Swift.Equatable {}
-extension SnaplyAgent.CaptureMode : Swift.Hashable {}
-extension SnaplyAgent.CaptureMode : Swift.RawRepresentable {}
