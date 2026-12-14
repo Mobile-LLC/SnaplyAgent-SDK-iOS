@@ -25,6 +25,23 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 import os
+public struct SnaplyRedaction {
+  public var color: UIKit.UIColor
+  public var label: Swift.String
+  public var labelColor: UIKit.UIColor
+  public init(color: UIKit.UIColor = UIColor(red: 226 / 255, green: 59 / 255, blue: 55 / 255, alpha: 1), label: Swift.String = "REDACTED", labelColor: UIKit.UIColor = .white)
+}
+extension UIKit.UIView {
+  @_Concurrency.MainActor @preconcurrency public func snaplyRedact(color: UIKit.UIColor? = nil, label: Swift.String? = nil, labelColor: UIKit.UIColor? = nil)
+  @_Concurrency.MainActor @preconcurrency public var isSnaplyRedacted: Swift.Bool {
+    get
+    set
+  }
+}
+extension SwiftUICore.View {
+  @_Concurrency.MainActor @preconcurrency public func snaplyRedact(color: UIKit.UIColor? = nil, label: Swift.String? = nil, labelColor: UIKit.UIColor? = nil) -> some SwiftUICore.View
+  
+}
 public enum CaptureMode : Swift.String, Swift.Codable {
   case askEveryTime
   case perSession
@@ -83,6 +100,7 @@ public enum Snaply {
     get
     set
   }
+  public static func beginPushAtLaunch()
   public static func setPushToken(_ deviceToken: Foundation.Data)
   public static func setPushToken(_ deviceToken: Swift.String)
   @discardableResult
@@ -114,23 +132,6 @@ public enum SnaplyEnvironment {
   public var url: Foundation.URL {
     get
   }
-}
-public struct SnaplyRedaction {
-  public var color: UIKit.UIColor
-  public var label: Swift.String
-  public var labelColor: UIKit.UIColor
-  public init(color: UIKit.UIColor = UIColor(red: 226 / 255, green: 59 / 255, blue: 55 / 255, alpha: 1), label: Swift.String = "REDACTED", labelColor: UIKit.UIColor = .white)
-}
-extension UIKit.UIView {
-  @_Concurrency.MainActor @preconcurrency public func snaplyRedact(color: UIKit.UIColor? = nil, label: Swift.String? = nil, labelColor: UIKit.UIColor? = nil)
-  @_Concurrency.MainActor @preconcurrency public var isSnaplyRedacted: Swift.Bool {
-    get
-    set
-  }
-}
-extension SwiftUICore.View {
-  @_Concurrency.MainActor @preconcurrency public func snaplyRedact(color: UIKit.UIColor? = nil, label: Swift.String? = nil, labelColor: UIKit.UIColor? = nil) -> some SwiftUICore.View
-  
 }
 public protocol SnaplyHostedView : AnyObject {
   var providesSnapshot: Swift.Bool { get }
